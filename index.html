@@ -1,473 +1,263 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <title>Mu Nan</title>
-
-  <meta name="author" content="Mu Nan">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.55;
-      transition: background-color 0.2s ease, color 0.2s ease;
+  <title>Nan Mu | NeuroAI at the University of Hong Kong</title>
+  <meta name="author" content="Nan Mu">
+  <meta name="description" content="Nan Mu, PhD student at the University of Hong Kong. Research in visual neuroscience, neural decoding and brain–machine interfaces.">
+  <meta property="og:title" content="Nan Mu | University of Hong Kong">
+  <meta property="og:type" content="profile">
+  <meta property="og:description" content="Research, publications and academic background in NeuroAI and neuroimaging.">
+  <meta property="og:image" content="https://ezacngm.github.io/images/profile_image.jpeg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <meta name="visitor-endpoint" content="">
+  <script defer src="globe-data.js"></script>
+  <script defer src="site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Nan Mu",
+      "url": "https://ezacngm.github.io/",
+      "jobTitle": "PhD student in NeuroAI",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "The University of Hong Kong"}
     }
-
-    a {
-      color: #1772d0;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .topnav {
-      width: 100%;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 12px 8px;
-      text-align: right;
-      font-size: 14px;
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 10;
-      box-sizing: border-box;
-    }
-
-    .topnav a {
-      margin-left: 14px;
-      color: #333;
-    }
-
-    .topnav button {
-      margin-left: 14px;
-      font-size: 12px;
-      padding: 3px 8px;
-      border: 1px solid #ccc;
-      border-radius: 999px;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .name {
-      letter-spacing: 0.2px;
-    }
-
-    .papertitle {
-      font-weight: 600;
-      font-size: 1.05em;
-    }
-
-    .paper-row {
-      transition: background-color 0.2s ease;
-    }
-
-    .paper-row:hover {
-      background-color: #f7f7f7;
-    }
-
-    .paper-img {
-      border-radius: 8px;
-      transition: transform 0.2s ease;
-    }
-
-    .paper-row:hover .paper-img {
-      transform: translateY(-1px);
-    }
-
-    .photo-caption {
-      font-size: 12px;
-      color: #888;
-      margin-top: 8px;
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    .visitor-map {
-      text-align: center;
-      margin-top: 24px;
-      opacity: 0.78;
-    }
-
-    body.dark-mode {
-      background-color: #111;
-      color: #eee;
-    }
-
-    body.dark-mode a {
-      color: #9ecbff;
-    }
-
-    body.dark-mode table {
-      background-color: #111;
-    }
-
-    body.dark-mode .topnav {
-      background: rgba(17, 17, 17, 0.92);
-    }
-
-    body.dark-mode .topnav a {
-      color: #9ecbff;
-    }
-
-    body.dark-mode .topnav button {
-      color: #eee;
-      background: #1a1a1a;
-      border-color: #444;
-    }
-
-    body.dark-mode .paper-row:hover {
-      background-color: #1b1b1b;
-    }
-  </style>
-
-  <script>
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-    }
+  }
   </script>
 </head>
+<body id="top">
+<a class="skip" href="#research">Skip to publications</a>
+<div class="page">
+  <header class="profile">
+    <figure>
+      <a class="zoom" href="images/profile_image.jpeg" aria-label="Enlarge photo of Nan Mu">
+        <img src="images/profile_image.jpeg" alt="Nan Mu at Königssee, photographed by Yuxiao Lu" width="1156" height="1156" fetchpriority="high">
+      </a>
+    </figure>
+    <div class="identity">
+      <h1>Nan Mu</h1>
+      <p>PhD student in NeuroAI<br><a href="https://www.hku.hk/">The University of Hong Kong</a></p>
+    </div>
+    <div class="contacts">
+      <div class="email">
+        <a class="address" href="mailto:ezacngmpg@connect.hku.hk">ezacngmpg@connect.hku.hk</a>
+        <button type="button" class="copy" hidden aria-label="Copy email address"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M4.5 13.5h-.7c-.8 0-1.3-.5-1.3-1.3V4a1.5 1.5 0 0 1 1.5-1.5h8.2c.8 0 1.3.5 1.3 1.3v.7"/></svg></button>
+        <span id="copied" role="status"></span>
+      </div>
+    </div>
+    <nav aria-label="On this page" class="main-nav">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#news">News</a>
+      <a href="#research">Publications</a>
+      <a href="#background">Background</a>
+    </nav>
+    <aside class="visitors" aria-label="Visitor globe" hidden>
+      <canvas id="earth" width="296" height="296" tabindex="0" aria-label="Globe. Drag or use the arrow keys to rotate. Press Home to return to Hong Kong."></canvas>
+      <div class="globe-label">
+        <button type="button" id="center" title="Center on Hong Kong">Hong Kong</button>
+        <time id="hkt" aria-label="Hong Kong time"></time>
+      </div>
+      <p class="stats" role="status">Visitor map · Offline</p>
+      <details class="regions" hidden>
+        <summary>Page views by region</summary>
+        <ul></ul>
+      </details>
+    </aside>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I’m a PhD student at the University of Hong Kong, jointly supervised by <a href="https://andrewluo.net/">Andrew F. Luo</a> and <a href="https://i.cs.hku.hk/~yzyu/">Yizhou Yu</a>.</p>
+      <p>I moved from electrical engineering into cognitive science because I wanted to understand human cognition through computational models. That interest led me to NeuroAI.</p>
+      <p>I now work on visual neuroscience, neural decoding, and brain–machine interfaces. Explore <a id="panea-project" href="PANEA/">PANEA</a>, our project on motor decoding across individuals, tasks and species.</p>
+    </section>
+    <section id="news" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <ul class="timeline">
+        <li><time datetime="2026-12">Dec 2026</time><span>Our paper on <a href="#veca">elastic attention</a> was accepted at <b>ICLR 2027</b>.</span></li>
+        <li><time datetime="2026-12">Dec 2026</time><span>New preprint on <a href="#uatu">resimulating physical interactions from video</a>.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Our <b>CCN 2026</b> poster explored <a href="#ccn">visual and motor decoding across people</a>.</span></li>
+      </ul>
+      <details class="earlier">
+        <summary>Earlier news</summary>
+        <ul class="timeline">
+          <li><time datetime="2026-09">Sep 2026</time><span>We updated the <a href="#braincodec">BraInCoDec</a> checkpoints.</span></li>
+          <li><time datetime="2026-06">Jun 2026</time><span>I started an internship at SLAI.</span></li>
+          <li><time datetime="2026-06">Jun 2026</time><span><a href="#braincodec">BraInCoDec</a> and <a href="#neuroflow">NeuroFlow</a> appeared at CVPR.</span></li>
+          <li><time datetime="2026-05">May 2026</time><span>Our <a href="https://2026.visionsciences.org/talk-sessions/?id=743">VSS talk</a> explored how models of visual cortex generalize across people.</span></li>
+          <li><time datetime="2026-04">Apr 2026</time><span>Our work on <a href="#gpc">composing robot policies</a> appeared at ICLR.</span></li>
+          <li><time datetime="2025-12">Dec 2025</time><span><a href="#braincorl">BraInCoRL</a>, our model of human higher visual cortex, appeared at NeurIPS.</span></li>
+          <li><time datetime="2025-09">Sep 2025</time><span>I began my PhD at HKU.</span></li>
+        </ul>
+      </details>
+    </section>
+    <section id="research" aria-labelledby="pub-title">
+      <div id="publications">
+        <h2 id="pub-title">Publications</h2>
+        <span class="legend">* Equal contribution</span>
+      </div>
+      <article id="uatu">
+        <div class="teaser">
+          <img src="images/uatu.webp" alt="What if …? Simulated trajectories after a force intervention or an object removal, from Figure 1" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/html/2612.02444v1">What if …? Interventional Resimulation of Physical Interactions from Video</a></h3>
+          <p class="byline"><span>Rui Zhang</span>, <span>Yuming Li</span>, <span>Y. Zang</span>, <span>R. Shi</span>, <span>J. Cao</span>, <strong>N. Mu</strong>, <span>W. Mai</span>, <span>D. Qin</span>, <span>T. Komura</span>, <span>Andrew F. Luo</span></p>
+          <p class="venue">Preprint, December 2026</p>
+        </div>
+      </article>
 
-<body>
-  <div class="topnav">
-    <a href="#about">About</a>
-    <a href="#news">News</a>
-    <a href="#research">Research</a>
-    <button onclick="toggleDarkMode()">Dark mode</button>
+      <article id="veca">
+        <div class="teaser">
+          <img src="images/elastic_core.webp" alt="Attention through learned cores in a vision transformer" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/abs/2605.12491">Do Vision Transformers Need All-to-All Attention? Global Communication Through Elastic Learned Cores</a></h3>
+          <p class="byline"><span>Alan Z. Song<sup>*</sup></span>, <span>Yinjie Chen<sup>*</sup></span>, <strong>N. Mu</strong>, <span>D. Ramanan</span>, <span>M. J. Tarr</span>, <span>Andrew F. Luo</span></p>
+          <p class="venue">ICLR 2027 · Accepted</p>
+        </div>
+      </article>
+
+      <article id="ccn">
+        <div class="teaser">
+          <img src="images/ccn-schematic.svg" title="Schematic based on the CCN 2026 abstract" alt="Illustration based on the CCN abstract. Neural activity is used to decode visual and motor targets." decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://2026.ccneuro.org/poster/?id=4qoVpr2dtv">Meta-learning In-Context Enables Training-Free Cross Subject Decoding of Vision and Motor</a></h3>
+          <p class="byline"><strong>Nan Mu</strong>, <span>Muquan Yu</span>, <span>M. M. Henderson</span>, <span>H. Adeli</span>, <span>A. F. Luo</span></p>
+          <p class="venue">CCN 2026 · Poster A4</p>
+        </div>
+      </article>
+
+      <article id="neuroflow">
+        <div class="teaser">
+          <img src="images/neuroflow.webp" alt="NeuroFlow visual encoding and decoding framework" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/abs/2604.09817">NeuroFlow: Toward Unified Visual Encoding and Decoding from Neural Activity</a></h3>
+          <p class="byline"><span>Weijian Mai</span>, <strong>Nan Mu</strong>, <span>Y. Zhu</span>, <span>J. Cao</span>, <span>R. Zhang</span>, <span>Y. Dai</span>, <span>Chunfeng Song</span>, <span>Andrew F. Luo</span>, <span>Jiamin Wu</span></p>
+          <p class="venue">CVPR 2026</p>
+        </div>
+      </article>
+
+      <article id="braincodec">
+        <div class="teaser">
+          <img src="images/braincodec.jpg" alt="BraInCoDec cross-subject decoding overview" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/abs/2604.08537">Meta-Learning In-Context Enables Training-Free Cross Subject Brain Decoding</a></h3>
+          <p class="byline"><strong>Nan Mu<sup>*</sup></strong>, <span>Muquan Yu<sup>*</sup></span>, <span>W. Mai</span>, <span>J. S. Prince</span>, <span>H. Adeli</span>, <span>R. Zhang</span>, <span>J. Cao</span>, <span>B. Becker</span>, <span>J. A. Pyles</span>, <span>M. M. Henderson</span>, <span>C. Song</span>, <span>N. Kriegeskorte</span>, <span>M. J. Tarr</span>, <span>X. Hu</span>, <span>Andrew F. Luo</span></p>
+          <p class="venue">CVPR 2026</p>
+        </div>
+      </article>
+
+      <article id="gpc">
+        <div class="teaser">
+          <img src="images/compsepolicy.webp" alt="Combining action distributions from different robot policies" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/abs/2510.01068">Compose Your Policies! Improving Diffusion-based or Flow-based Robot Policies via Test-time Distribution-level Composition</a></h3>
+          <p class="byline"><span>Jiahang Cao<sup>*</sup></span>, <span>Yize Huang<sup>*</sup></span>, <span>H. Guo</span>, <span>R. Zhang</span>, <strong>N. Mu</strong>, <span>W. Mai</span>, <span>J. Wang</span>, <span>H. Cheng</span>, <span>J. Sun</span>, <span>G. Han</span>, <span>W. Zhao</span>, <span>Q. Zhang</span>, <span>Y. Guo</span>, <span>Q. Zheng</span>, <span>C. Song</span>, <span>X. Li</span>, <span>P. Luo</span>, <span>Andrew F. Luo</span></p>
+          <p class="venue">ICLR 2026</p>
+        </div>
+      </article>
+
+      <article id="braincorl">
+        <div class="teaser">
+          <img src="images/braincorl.webp" alt="Voxelwise prediction, training and evaluation in BraInCoRL" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/f5bfcffe4c04c6aab1b35b211c59df5a-Abstract-Conference.html">Meta-Learning an In-Context Transformer Model of Human Higher Visual Cortex</a></h3>
+          <p class="byline"><span>Muquan Yu</span>, <strong>Nan Mu</strong>, <span>H. Adeli</span>, <span>J. S. Prince</span>, <span>J. A. Pyles</span>, <span>L. Wehbe</span>, <span>M. M. Henderson</span>, <span>M. J. Tarr</span>, <span>Andrew F. Luo</span></p>
+          <p class="venue">NeurIPS 2025</p>
+        </div>
+      </article>
+
+      <article id="pet">
+        <div class="teaser">
+          <img src="images/concept_v3.webp" alt="Prompting strategy for reconstructing low-count PET images" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://pubmed.ncbi.nlm.nih.gov/40030949/">Prompt-Agent-Driven Integration of Foundation Model Priors for Low-Count PET Reconstruction</a></h3>
+          <p class="byline"><span>Xingyu Xie<sup>*</sup></span>, <span>Wenjie Zhao<sup>*</sup></span>, <strong>N. Mu</strong>, <span>Z. Zhang</span>, <span>Y. Wu</span>, <span>H. Zheng</span>, <span>D. Liang</span>, <span>M. Wang</span>, <span>Zhanli Hu</span></p>
+          <p class="venue">IEEE Transactions on Medical Imaging, 2025</p>
+        </div>
+      </article>
+
+      <article id="pgdit">
+        <div class="teaser">
+          <img src="images/pgdit.webp" alt="PGDiT geometry-aware model for diffusion MRI" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://arxiv.org/abs/2509.07020">Physics-Guided Diffusion Transformer with Spherical Harmonic Posterior Sampling for High-Fidelity Angular Super-Resolution in Diffusion MRI</a></h3>
+          <p class="byline"><strong>Nan Mu</strong>, <span>Taohui Xiao</span>, <span>R. Wu</span>, <span>S. Yu</span>, <span>Y. Li</span>, <span>H. Zheng</span>, <span>Shanshan Wang</span></p>
+          <p class="venue">Preprint, September 2025</p>
+        </div>
+      </article>
+
+      <article id="madit">
+        <div class="teaser">
+          <img src="images/madit.webp" alt="Masked autoregressive diffusion transformer for angular super-resolution" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="https://www.ismrm.org/workshops/2025/Diffusion40/program.php">Angular Super-Resolution in Diffusion MRI Using an Autoregressive Diffusion Transformer with Random Mask Modelling</a></h3>
+          <p class="byline"><strong>Nan Mu</strong>, <span>Wenxin Fan</span>, <span>J. Zou</span>, <span>R. Wu</span>, <span>Y. Li</span>, <span>H. Zheng</span>, <span>S. Wang</span></p>
+          <p class="venue">ISMRM Diffusion Workshop 2025 · Oral presentation</p>
+        </div>
+      </article>
+
+      <article id="cortex">
+        <div class="teaser">
+          <img src="images/fdg_odi.webp" alt="Cortical orientation dispersion and FDG PET measurements" decoding="async">
+        </div>
+        <div class="entry">
+          <h3>Cortical Microstructural Complexity as a Predictor of Glucose Hypometabolism in Late-Onset Alzheimer’s Disease</h3>
+          <p class="byline"><strong>Nan Mu<sup>*</sup></strong>, <span>Rahul Kothekar<sup>*</sup></span>, <span>J. M. A. Rodriguez</span>, <span>K. Herholz</span>, <span>R. Hinz</span>, <span>S. F. Carter</span></p>
+          <p class="venue">In submission</p>
+        </div>
+      </article>
+    </section>
+    <section id="background" aria-labelledby="bg-title">
+      <h2 id="bg-title">Background</h2>
+      <dl>
+        <div><dt>Research assistant</dt><dd>Medical imaging at the <a href="https://english.cas.cn/">Chinese Academy of Sciences</a>, advised by <a href="https://people.ucas.edu.cn/~ShanshanWang?language=en">Shanshan Wang</a>.</dd></div>
+        <div><dt>MSc</dt><dd>Neuroimaging at the <a href="https://www.manchester.ac.uk/">University of Manchester</a>, supervised by <a href="https://neuroscience.cam.ac.uk/member/sc2137/">Stephen Carter</a> and <a href="https://research.manchester.ac.uk/en/persons/rainer.hinz/">Rainer Hinz</a>.</dd></div>
+        <div><dt>BEng</dt><dd>Electrical Engineering and Automation at <a href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a>.</dd></div>
+      </dl>
+    </section>
+    <footer>
+      <p>Updated <time datetime="2026-12-30">30 December 2026</time> · Photo by Yuxiao Lu at Königssee</p>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+</div>
+<dialog id="lightbox" aria-labelledby="light-caption">
+  <div class="light-header"><span id="light-caption"></span>
+    <form method="dialog"><button type="submit" aria-label="Close image" autofocus>Close</button></form>
   </div>
-
-
-
-  <table style="width:100%;max-width:800px;border:0;border-spacing:0;border-collapse:separate;margin:auto;">
-    <tbody>
-      <tr>
-        <td>
-
-          <!-- ===============================
-               HEADER / BIO SECTION
-          ================================ -->
-          <table style="width:100%;border:0;border-spacing:0;margin:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:2.5%;width:63%;vertical-align:middle;">
-                  <h2 id="about"></h2>
-                  <p class="name" style="text-align:center;font-size:32px;font-weight:600;">
-                    Mu Nan
-                  </p>
-
-                  <p>
-                    I am Mu Nan, a first-year PhD student in Neuro AI at the
-                    <a href="https://www.hku.hk/">University of Hong Kong</a>, jointly supervised by
-                    <a href="https://andrewluo.net/">Prof. Andrew Luo</a> and
-                    <a href="https://www.cs.hku.hk/~yzyu">Prof. Yizhou Yu</a>.
-                    Before starting my PhD, I worked as a research assistant in medical imaging at the
-                    <a href="https://english.cas.cn/">Chinese Academy of Sciences</a>, advised by
-                    <a href="https://people.ucas.edu.cn/~ShanshanWang?language=en">Prof. Shanshan Wang</a>.
-                    Prior to that, I completed an MSc in Neuroimaging at the
-                    <a href="https://www.manchester.ac.uk">University of Manchester</a>,
-                    supervised by
-                    <a href="https://neuroscience.cam.ac.uk/member/sc2137">Dr. Stephen Carter</a> and
-                    <a href="https://personalpages.manchester.ac.uk/staff/rainer.hinz">Dr. Rainer Hinz</a>,
-                    and a BEng in Electrical Engineering and Automation at the
-                    <a href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a>.
-                  </p>
-
-                  <!-- <p>
-                    My research interests include brain encoding and decoding, brain–computer interfaces,
-                    and computational approaches to human cognition.
-                  </p> -->
-
-                  <p>
-                    Originally trained in electrical engineering, I moved into cognitive science to develop
-                    computational methods
-                    for further understanding of human cognition and brain, focusing mainly on brain encoding/decoding
-                    and
-                    brain–machine interface.
-                  </p>
-                  <p>
-                    Explore <a href="PANEA/">PANEA</a>, our project on motor decoding across individuals, tasks and species.
-                  </p>
-
-
-                </td>
-
-                <!-- PROFILE IMAGE -->
-                <td style="padding:2.5%;width:37%;vertical-align:middle;">
-                  <a href="images/profile_image.jpeg">
-                    <img src="images/profile_image.jpeg"
-                      style="width:80%;max-width:80%;object-fit:cover;border-radius:50%;" alt="Profile photo of Mu Nan">
-                  </a>
-                  <p class="photo-caption">
-                    Photo by Yuxiao Lu at <i>Königssee</i>.
-                  </p>
-                </td>
-
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- ===============================
-              SECTION TITLE: News
-          ================================ -->
-
-          <table style="width:100%;border:0;border-spacing:0;margin:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;">
-                  <h2 id="news">News</h2>
-                  <ul style="margin-top:4px; line-height:1.6;">
-                    <li><b>2026.06</b> – Started an internship at SLAI.</li>
-                    <!-- <li><b>2025.09</b> – 🎉 <b>BrainCoRL</b> accepted at <b>NeurIPS 2025</b>.</li> -->
-                    <li><b>2025.09</b> – 🚀 Started my PhD in Neuro AI at HKU.</li>
-                  </ul>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-
-
-          <!-- ===============================
-               SECTION TITLE: RESEARCH
-          ================================ -->
-          <table style="width:100%;border:0;border-spacing:0;margin:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;">
-                  <h2 id="research">Research</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- ===============================
-               RESEARCH LIST
-          ================================ -->
-          <table style="width:100%;border:0;border-spacing:0 10px;margin:auto;">
-            <tbody>
-
-              <!-- -------- ITEM -1 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/elastic_core.png" width="100%" style="margin-bottom:8px;"
-                    alt="BraInCoDec illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Elastic Attention Cores for Scalable Vision Transformers
-                  </span>
-                  <br>
-                  Alan Z. Song*, Yinjie Chen*, <strong>Mu Nan</strong>, Rui Zhang, Jiahang Cao, Weijian Mai, Muquan Yu,
-                  Hossein Adeli, Deva Ramanan,
-                  Michael J. Tarr, Andrew F. Luo
-                  <br>
-                  <span style="font-size:12px;color:#777;">*Equal contribution</span>
-                  <br>
-                  <em>in submission</em>
-                  <br>
-                  <!-- <span style="font-size:12px;color:#777;">*Equal contribution</span> -->
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 0 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/braincodec.jpg" width="100%" style="margin-bottom:8px;"
-                    alt="BraInCoDec illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Meta-Learning In-Context Enables Training-Free Cross Subject Brain Decoding
-                  </span>
-                  <br>
-                  <strong>Mu Nan*</strong>, Muquan Yu*, Weijian Mai, Jacob S. Prince, Hossein Adeli, Rui Zhang, Jiahang
-                  Cao, Benjamin Becker, John A. Pyles, Margaret M. Henderson, Chunfeng Song,
-                  Nikolaus Kriegeskorte, Michael J. Tarr, Xiaoqing Hu, Andrew F. Luo
-                  <br>
-                  <span style="font-size:12px;color:#777;">*Equal contribution</span>
-                  <br>
-                  <em>CVPR 2026</em>
-                  <br>
-                  <!-- <span style="font-size:12px;color:#777;">*Equal contribution</span> -->
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 0 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/neuroflow.png" width="100%" style="margin-bottom:8px;"
-                    alt="BraInCoDec illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    NeuroFlow: Toward Unified Visual Encoding and Decoding from Neural Activity
-                  </span>
-                  <br>
-                  Weijian Mai, <strong>Mu Nan*</strong>,Yu Zhu, Jiahang Cao, Rui Zhang, Yuqin Dai, Chunfeng Song, Andrew
-                  F. Luo, Jiamin Wu
-                  <br>
-                  <em>CVPR 2026</em>
-                  <br>
-                  <!-- <span style="font-size:12px;color:#777;">*Equal contribution</span> -->
-                </td>
-              </tr>
-
-
-              <!-- -------- ITEM 1 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/compsepolicy.png" width="100%" style="margin-bottom:8px;"
-                    alt="BraInCoRL illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Compose Your Policies! Improving Diffusion-based or Flow-based Robot Policies via Test-time
-                    Distribution-level
-                    Composition
-                  </span>
-                  <br>
-                  Jiahang Cao*, Yize Huang*, Hanzhong Guo, Qiang Zhang, Rui Zhang, Weijian Mai, <strong>Mu Nan</strong>,
-                  Jiaxu Wang, Hao Cheng, Jingkai
-                  SUN, Gang Han, Wen Zhao, Yijie Guo, Qihao Zheng, Xiao Li, Chunfeng Song, Ping Luo Andrew F. Luo
-                  <br>
-                  <em>ICLR</em>, 2026
-                  <br>
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 1 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/braincorl.png" width="100%" style="margin-bottom:8px;"
-                    alt="BraInCoRL illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Meta-Learning an In-Context Transformer Model of Human Higher Visual Cortex
-                  </span>
-                  <br>
-                  Muquan Yu, <strong>Mu Nan</strong>, Hossein Adeli, Jacob S. Prince, John A. Pyles,
-                  Leila Wehbe, Margaret M. Henderson, Michael J. Tarr, Andrew F. Luo
-                  <br>
-                  <em>NeurIPS</em>, 2025
-                  <br>
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 2 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/pgdit.png" width="100%" style="margin-bottom:8px;"
-                    alt="PGDiT diffusion MRI illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Physics-Guided Diffusion Transformer with Spherical Harmonic Posterior Sampling
-                    for High-Fidelity Angular Super-Resolution in Diffusion MRI
-                  </span>
-                  <br>
-                  <strong>Mu Nan</strong>, Taohui Xiao, Ruoyou Wu, Shoujun Yu, Ye Li, Hairong Zheng,
-                  Shanshan Wang
-                  <br>
-                  <em>IEEE Transactions on Medical Imaging</em> (in minor revision)
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 3 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/madit.png" width="90%" style="margin-bottom:8px;"
-                    alt="MADiT autoregressive diffusion transformer illustration">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Angular Super-Resolution in Diffusion MRI Using an Autoregressive Diffusion Transformer
-                  </span>
-                  <br>
-                  <strong>Mu Nan</strong>, Wenxin Fan, Juan Zou, Ruoyou Wu, Ye Li, Hairong Zheng,
-                  Shanshan Wang
-                  <br>
-                  <em>ISMRM Diffusion MRI</em> 2025 Oral Presentation
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 4 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/concept_v3.png" width="100%" style="margin-bottom:8px;"
-                    alt="PET reconstruction concept figure">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Prompt-Agent-Driven Integration of Foundation Model Priors for Low-Count PET Reconstruction
-                  </span>
-                  <br>
-                  Xingyu Xie, Wenjie Zhao, <strong>Mu Nan</strong>, Zheng Zhang, Yaping Wu,
-                  Hairong Zheng, Dong Liang
-                  <br>
-                  <em>IEEE Transactions on Medical Imaging</em>, 2025
-                </td>
-              </tr>
-
-              <!-- -------- ITEM 5 -------- -->
-              <tr class="paper-row">
-                <td style="padding:16px;width:20%;vertical-align:middle;">
-                  <img class="paper-img" src="images/fdg_odi.png" width="100%" style="margin-bottom:8px;"
-                    alt="FDG PET and cortical ODI figure">
-                </td>
-
-                <td style="padding:8px;width:80%;vertical-align:middle;">
-                  <span class="papertitle">
-                    Cortical Microstructural Complexity as a Predictor of Glucose Hypometabolism
-                    in Late-Onset Alzheimer’s Disease
-                  </span>
-                  <br>
-                  <strong>Mu Nan*</strong>, Rahul Kothekar*, Jose M. Anton Rodriguez, Karl Herholz,
-                  Rainer Hinz, Stephen F. Carter
-                  <br>
-                  <em>Human Brain Mapping</em> (in revision)
-                  <br>
-                  <span style="font-size:12px;color:#777;">*Equal contribution</span>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div style="text-align:center;margin-top:8px;">
-    <p style="font-size:12px;color:#777;margin-bottom:6px;">
-      Visitor globe powered by ClustrMaps.
-    </p>
-    <script type="text/javascript" id="clustrmaps"
-      src="https://cdn.clustrmaps.com/map_v2.js?cl=b7b7b7&w=222&t=n&d=ajbt8y7bGElJJJe1proGqib5gQDu17pck5TWV8QUSLA&co=ffffff&cmo=3acc3a&cmn=ff5353&ct=808080">
-      </script>
+  <div class="light-img"><img alt=""></div>
+  <div class="light-bottom">
+    <button class="magnify" type="button">Actual size</button>
+    <a class="open-file" target="_blank" rel="noopener">Open image</a>
   </div>
+</dialog>
+<!--
+  Developing a nearly automated open-source pipeline for conducting computational
+  fluid dynamics simulations in anterior brain vasculature: a feasibility study
+  Scientific Reports 14, 30181 (2024)
+  https://www.nature.com/articles/s41598-024-80891-4
 
-  <p style="text-align:center;font-size:12px;color:#777;margin-top:16px;">
-    Last updated: 2025-12-10
-  </p>
-
-
+  An attention residual u-net with differential preprocessing and geometric
+  postprocessing: Learning how to segment vasculature including intracranial aneurysms
+  Medical Image Analysis 84, 102697 (2023)
+  https://www.sciencedirect.com/science/article/pii/S1361841522003255
+-->
+  <script>
+    if (location.protocol === 'file:') document.getElementById('panea-project').href = 'PANEA/index.html';
+  </script>
 </body>
-
 </html>

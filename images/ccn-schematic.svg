@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 164" width="300" height="164" role="img" aria-labelledby="title desc">
+  <title id="title">Visual and motor decoding</title>
+  <desc id="desc">Conceptual illustration of visual and movement targets described in the CCN 2026 poster abstract. The icons illustrate the two decoding tasks.</desc>
+  <defs>
+    <marker id="head" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0 5 2.5 0 5Z" fill="#475863"/></marker>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#5a7282" stroke-width="2.4" fill="none">
+      <path fill="#c2dae5" d="M84 98Q94 111 96 130L111 130L104 105Z"/>
+      <path fill="#9ec5d8" d="M86 103C89 137 151 122 132 90L106 87Z"/>
+      <path stroke-width="1.5" d="M97 110Q111 117 128 104M101 115Q116 120 130 109M91 105Q106 112 122 102"/>
+      <path fill="#e3f0f5" d="M16 91C3 84 6 67 13 60Q14 47 29 44Q34 30 48 30Q60 20 76 27Q90 22 102 35Q119 35 124 53Q137 56 137 72Q148 85 133 95Q124 105 106 101L87 107Q74 122 56 115Q45 105 45 91Q30 102 16 91Z"/>
+      <path fill="#ffcdb9" d="M51 32Q57 26 67 27Q61 34 61 44T72 65L57 72Q55 56 48 49T51 32Z"/>
+      <path fill="#9a7bad" d="M132 61Q140 74 137 75Q149 91 126 98Q115 96 116 84Q127 84 122 75T132 61Z"/>
+      <path d="M25 60Q30 54 42 56M33 46Q35 51 44 50M14 68Q21 61 31 72T52 76L63 69Q70 66 85 68M45 91Q54 82 74 83T97 74M75 27Q68 38 78 47T83 59M91 39Q86 52 104 49M103 35Q98 40 112 47M96 56Q105 66 116 62M98 77Q102 69 114 71M64 110Q62 100 81 96T99 87M28 94Q19 91 26 82M48 44Q43 35 51 30"/>
+    </g>
+    <path d="M147 77H164L186 37H205M164 77L186 118H205" fill="none" stroke="#475863" stroke-width="2.5" marker-end="url(#head)"/>
+    <rect x="216" y="7" width="76" height="50" rx="1" fill="#d9e8ec" stroke="#738d95" stroke-width="1.8"/>
+    <circle cx="274" cy="21" r="7" fill="#f3a451"/>
+    <path d="M217 48L239 21L268 56H217Z" fill="#407f91"/>
+    <path d="M235 56L262 31L291 50V56Z" fill="#7aaba1"/>
+    <path d="M220 134Q238 132 243 110T266 117L284 99" fill="none" stroke="#386289" stroke-width="3"/>
+    <circle cx="220" cy="134" r="4.5" fill="#386289"/>
+    <circle cx="284" cy="99" r="8" fill="#ffcdb9" stroke="#cf6943" stroke-width="2"/>
+    <circle cx="284" cy="99" r="3" fill="#cf6943"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#000000" fill-opacity="1" font-size="18">
+    <text x="254" y="77">Vision</text>
+    <text x="254" y="159">Motor</text>
+  </g>
+</svg>
