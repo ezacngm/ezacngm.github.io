@@ -108,9 +108,15 @@ h3 a:hover, h3 a:focus-visible { background:none; text-decoration:underline; tex
 .byline strong { font-weight:700 }
 sup { font-size:12px; line-height:0; position:relative; top:-.1em }
 .venue { margin-top:6px; font-size:14px; line-height:1.45; font-style:italic }
+.paper-meta { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:12px }
+.project-site {
+  display:inline-flex; align-items:center; gap:5px; margin-left:auto;
+  padding:6px 0; margin-bottom:-6px; font-size:14px; line-height:1.45; white-space:nowrap
+}
 .teaser { position:relative; overflow:hidden; align-self:center; aspect-ratio:var(--ratio, 16 / 9) }
 .teaser img { position:absolute; width:var(--width,100%); height:var(--height,100%); left:var(--x,0); top:var(--y,0); object-fit:contain }
 
+#panea .teaser { --ratio:1; width:min(100%, 148px); justify-self:center }
 #uatu .teaser { --height:auto; --ratio:738/585; --width:241.2%; --x:-140.92%; --y:-13.67% }
 #ccn .teaser { --ratio:300/164 }
 #neuroflow .teaser { --height:auto; --ratio:640/464; --width:246.87% }
@@ -210,6 +216,7 @@ sup { font-size:12px; line-height:0; position:relative; top:-.1em }
   .byline, .venue { grid-column:1/-1 }
   .byline { font-size:14px; margin-top:10px }
   .venue { font-size:13px; margin-top:5px }
+  .project-site { font-size:13px; padding-block:7px; margin-bottom:-7px }
   h3 { font-size:1.015rem; overflow-wrap:anywhere }
   article:target { padding-left:8px; margin-left:-8px }
   #background dl div { display:block }

@@ -100,6 +100,20 @@
         <h2 id="pub-title">Publications</h2>
         <span class="legend">* Equal contribution</span>
       </div>
+      <article id="panea">
+        <div class="teaser">
+          <img src="images/panea.png" alt="PANEA Figure 1c. Motor decoding across nine tasks with 50 calibration trials and all recorded units." width="616" height="616" decoding="async">
+        </div>
+        <div class="entry">
+          <h3><a href="PANEA/">PANEA · In-context calibration enables universal motor decoding across individuals, tasks and species</a></h3>
+          <p class="byline"><strong>Nan Mu<sup>*</sup></strong>, <span>Changmin Chen<sup>*</sup></span>, <span>C. Xie<sup>*</sup></span>, <span>Y. Sun</span>, <span>Y. Zhang</span>, <span>C. Song</span>, <span>M. Häusser</span>, <span>Z. Zhang</span>, <span>H. Cui</span>, <span>Andrew F. Luo</span></p>
+          <div class="paper-meta">
+            <p class="venue">In submission</p>
+            <a class="project-site" href="https://ezacngm.github.io/PANEA/" target="_blank" rel="noopener noreferrer" aria-label="PANEA project website (opens in a new tab)">Project website<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
       <article id="uatu">
         <div class="teaser">
           <img src="images/uatu.webp" alt="What if …? Simulated trajectories after a force intervention or an object removal, from Figure 1" decoding="async">
@@ -230,7 +244,7 @@
       </dl>
     </section>
     <footer>
-      <p>Updated <time datetime="2026-12-30">30 December 2026</time> · Photo by Yuxiao Lu at Königssee</p>
+      <p>Updated <time datetime="2026-12-31">31 December 2026</time> · Photo by Yuxiao Lu at Königssee</p>
       <a href="#top">Back to top</a>
     </footer>
   </main>
@@ -257,7 +271,9 @@
   https://www.sciencedirect.com/science/article/pii/S1361841522003255
 -->
   <script>
-    if (location.protocol === 'file:') document.getElementById('panea-project').href = 'PANEA/index.html';
+    if (location.protocol === 'file:') {
+      document.querySelectorAll('a[href="PANEA/"]').forEach(link => { link.href = 'PANEA/index.html'; });
+    }
   </script>
 </body>
 </html>
