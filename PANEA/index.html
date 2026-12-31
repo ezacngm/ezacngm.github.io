@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5wdRVjct+9U3yXAo3Y9EdtXDDV5hWhV/GWcrAVUvTZo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AqYdw5QPJdEiHein38xVWAuzTllQU+K0fgoeK9E83to='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PANEA · In-context calibration enables universal motor decoding across individuals, tasks and species</title>
 <meta name="description" content="Explore PANEA, a motor decoder that uses calibration examples to decode movement from new neural populations without fine-tuning. Interactive offline replays, performance and population dynamics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233255eb'/%3E%3Cpath d='M5 16h5l3-8 5 16 3-8h6' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
@@ -261,6 +261,7 @@ h1{font-size:clamp(33px,8vw,46px);margin:16px 0;line-height:1.07}.actions{margin
 .releaseNote{margin:21px 0 0;display:flex;gap:5px 15px;align-items:baseline;border-left:3px solid var(--blue);padding:1px 0 1px 14px;font-size:15px;line-height:1.55;flex-wrap:wrap}
 .releaseNote b{white-space:nowrap}
 @media(max-width:750px){.releaseNote{font-size:14px;padding-left:12px}}
+html:lang(zh) #results h2 span{display:inline-block;white-space:nowrap}
 #results .lead{max-width:1060px}
 #results .protocolNote{margin-top:12px;max-width:1060px;font-size:16px}
 #results .adaptLegend{display:flex;justify-content:center;align-items:flex-end;gap:22px;padding:3px 0 23px}
@@ -497,9 +498,9 @@ nav{gap:1.6vw;font-size:13px}
 </div></section>
 <section class="block" id="results"><div class="wrap">
 <div class="eyebrow"><i></i><span data-zh="04　离线评测">04 &nbsp; Offline evaluation</span></div>
-<h2 data-zh="九项速度解码任务">Nine velocity decoding tasks</h2>
-<p class="lead" data-zh="为模拟实际部署，我们按时间顺序取每场录制的前 K 条有效试次进行校准，不依据解码表现挑选校准样本。所有方法都在相同的测试集上评估，包含第 51 条及之后的全部有效试次。">To approximate prospective deployment, we used the first K eligible trials in chronological order for calibration, without selecting examples based on decoding performance. We evaluated all methods on the same test set, comprising every eligible trial from trial 51 onwards.</p>
-<p class="protocolNote" data-zh="我们用相同的校准试次微调四个神经网络基线并拟合 Wiener 滤波器。PANEA 保持权重冻结，无需针对单场录制优化模型。">We fine-tuned the four neural baselines and fitted the Wiener filter on the same calibration trials. PANEA used frozen weights throughout, with no session-specific optimization.</p>
+<h2><span data-zh="泛化到未见过的">Generalization to unseen </span><span data-zh="个体、物种和任务">individuals, species, and tasks</span></h2>
+<p class="lead" data-zh="九项基准的评测录制均未用于 PANEA 的预训练。我们在新个体上测试了熟悉的到达任务，也测试了预训练中未出现的手指运动和人类光标控制任务。">All nine benchmarks used recordings held out from PANEA’s pretraining. We tested familiar reaching tasks in previously unseen macaques and new tasks including finger movements and human cursor control.</p>
+<p class="protocolNote" data-zh="为模拟未来的实际部署，我们对所有方法进行了离线评测。各方法均按时间顺序使用前 K 条有效试次进行校准，不根据解码表现挑选试次。PANEA 的权重始终冻结，校准时无需针对单场录制优化参数。我们用同一批试次微调四个神经网络基线并拟合 Wiener 滤波器。所有方法的测试集均包含第 51 条及之后的全部有效试次。">To simulate prospective real-world deployment, we evaluated all methods offline. We used the first K eligible trials in chronological order for calibration, without selecting trials based on decoding performance. We calibrated PANEA with frozen weights and no session-specific optimization. We used the same trials to fine-tune the four neural baselines and fit the Wiener filter. All methods were tested on every eligible trial from trial 51 onwards.</p>
 <div class="panel inset">
 <div class="toolbar"><div id="regime" class="switch"></div><div id="level" class="switch"></div></div>
 <p class="scoreline" id="lead" aria-live="polite"></p>
@@ -1072,7 +1073,7 @@ function selectTask(i){
     el.setAttribute('tabindex',j===chosenTask?'0':'-1');
   });
   $('taskTitle').textContent=tr(taskNames,taskZH)[chosenTask];
-  $('taskGroup').textContent=tr(['Macaque · In distribution','Macaque · New task','Macaque · New effector','Human · Cross-species'],['猕猴 · 分布内任务','猕猴 · 新任务','猕猴 · 新效应器','人类 · 跨物种'])[bands[chosenTask]];
+  $('taskGroup').textContent=tr(['Macaque · New individual','Macaque · New dataset','Macaque · New effector','Human · Cross-species'],['猕猴 · 新个体','猕猴 · 新数据集','猕猴 · 新效应器','人类 · 跨物种'])[bands[chosenTask]];
   $('taskBars').innerHTML=row.map((v,j)=>{
     const z=neg?50:0,scale=100-z;
     const bar=v==null?'<div class="notRun"></div>':'<div class="rail'+(neg?' neg':'')+'"><i style="background:'+colors[j]+';left:'+(z+scale*Math.min(0,v))+'%;width:'+(scale*Math.abs(v))+'%"></i></div>';
