@@ -135,10 +135,25 @@ sup { font-size:12px; line-height:0; position:relative; top:-.1em }
 
 /* Interactive map and local time */
 .visitors {
+  position:relative; --globe-width:140px; grid-column:1/-1;
   border-top:1px solid var(--rule); padding-top:19px; margin-top:20px;
   display:flex; flex-direction:column; align-items:center; font-size:13px;
 }
-#earth { width:140px; height:auto; aspect-ratio:1/1; cursor:grab; touch-action:none; border-radius:50% }
+#earth { width:var(--globe-width); height:auto; aspect-ratio:1/1; cursor:grab; touch-action:none; border-radius:50% }
+.visitor-widget { width:var(--globe-width); max-width:100%; text-align:center; line-height:1.3 }
+.visitor-widget.flat { width:200px }
+.visitor-widget.loading { position:absolute; visibility:hidden; pointer-events:none }
+.visitor-widget :is(a,div,canvas,img,svg,iframe) { max-width:100% }
+.visitor-widget :is(canvas,img,svg) { height:auto; margin-inline:auto }
+.visitor-widget img { aspect-ratio:auto; object-fit:contain; width:auto }
+.visitor-widget.flat img { width:100% }
+.visitor-widget canvas { display:block }
+.visitor-widget a { display:inline-block }
+.visitor-widget.flat a { display:block }
+.visitor-widget a:hover { background:none }
+.visitor-surface { position:relative; max-width:100%; line-height:0 }
+.visitor-target { position:absolute; inset:0; z-index:1 }
+.visitor-target:hover { background:transparent }
 #earth:active { cursor:grabbing }
 .globe-label { margin-top:7px; display:flex; align-items:baseline; gap:7px }
 .globe-label button { font-weight:bold; text-decoration:none }
@@ -171,7 +186,7 @@ sup { font-size:12px; line-height:0; position:relative; top:-.1em }
   .main-nav a[aria-current]::before { top:7px }
   .contacts { margin-top:10px }
   .visitors { padding-top:12px; margin-top:12px }
-  #earth { width:118px }
+  .visitors { --globe-width:118px }
 }
 @media (max-height:730px) {
   .profile { position:static }

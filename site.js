@@ -97,8 +97,13 @@
   if (!data || !ctx) return;
   const mobile = matchMedia('(max-width:820px)');
   function placeGlobe() {
-    if (mobile.matches) one('footer').before(globe);
-    else one('.profile').append(globe);
+    const parent = one(mobile.matches ? 'main' : '.profile');
+    const before = mobile.matches ? one('footer') : null;
+    if (parent !== globe.parentNode) {
+      // Keep an embedded frame alive on a layout change.
+      if (parent.moveBefore) parent.moveBefore(globe,before);
+      else if (!globe.querySelector('iframe')) parent.insertBefore(globe,before);
+    }
     updateNav();
   }
   mobile.addEventListener('change',placeGlobe);
@@ -214,10 +219,105 @@
   one('#center').addEventListener('click',()=>rotate(...home));
   draw();
 
-  const endpoint = one('meta[name="visitor-endpoint"]')?.content.trim();
   const status = one('.stats');
-  if (location.origin !== 'https://ezacngm.github.io') return;
+  function installVisitorMap(widget,flatOnly=false) {
+    let url;
+    try { url = new URL(widget,location.href); } catch { return; }
+    if (url.origin !== 'https://mapmyvisitors.com' || url.pathname !== '/globe.js' ||
+        url.username || url.password || !url.searchParams.get('d')?.trim()) return;
+    const report = one('.visitor-target');
+    const host = document.createElement('div');
+    host.className = 'visitor-widget loading';
+    canvas.before(host);
+
+    // The provider measures its parent. Mount in the visible sidebar or mobile footer.
+    const script = document.createElement('script');
+    script.id = 'mmvst_globe';
+    script.type = 'text/javascript';
+    script.async = true;
+    script.referrerPolicy = 'strict-origin-when-cross-origin';
+    script.src = url.href;
+    const watch = new MutationObserver(ready);
+    const timer = setTimeout(unavailable,15000);
+    function stop() {
+      watch.disconnect();
+      clearTimeout(timer);
+      host.removeEventListener('load',ready,true);
+      script.onerror = null;
+    }
+    function unavailable() {
+      stop();
+      host.remove();
+      globe.dataset.mapState = 'unavailable';
+      canvas.setAttribute('aria-label','Visitor map unavailable. Local globe centered on Hong Kong.');
+      report.title = 'Map unavailable. Open visitor statistics.';
+      show(report);
+    }
+    function display(kind) {
+      if (!host.isConnected) return;
+      stop();
+      canvas.hidden = true;
+      host.classList.remove('loading');
+      globe.dataset.mapState = kind;
+      const nativeLink = Array.from(host.querySelectorAll('a')).find(a=>
+        a.href.replace(/\/$/,'')===report.href && a.querySelector('canvas,svg,img'));
+      if (nativeLink) {
+        nativeLink.target = '_blank';
+        nativeLink.rel = 'noopener noreferrer';
+        nativeLink.setAttribute('aria-label',report.getAttribute('aria-label'));
+        nativeLink.title = report.title;
+      } else {
+        // A bare canvas or cross-origin frame also needs a clickable surface.
+        show(report);
+      }
+      const city = document.createElement('b');
+      city.textContent = 'Hong Kong';
+      one('#center').replaceWith(city);
+    }
+    function ready() {
+      const visible = Array.from(host.querySelectorAll('canvas,svg,iframe,img')).some(el=>
+        el.clientWidth > 32 && el.clientHeight > 32 &&
+        (el.tagName !== 'IMG' || el.naturalWidth > 32));
+      if (visible) display('globe');
+    }
+    function flatMap() {
+      // Only a failed script request can start a second embed. A loaded but
+      // slow globe may already have counted the visit, so don't retry on timeout.
+      stop();
+      globe.dataset.mapState = 'loading-map';
+      const map = new URL('/map.png',url);
+      map.searchParams.set('d',url.searchParams.get('d'));
+      map.searchParams.set('cl','ffffff');
+      const link = report.cloneNode(false);
+      link.className = 'visitor-image';
+      link.hidden = false;
+      const image = document.createElement('img');
+      image.alt = 'Map of recent visits. Open visitor statistics.';
+      const deadline = setTimeout(unavailable,12000);
+      image.onerror = () => { clearTimeout(deadline); unavailable(); };
+      image.onload = () => {
+        clearTimeout(deadline);
+        if (image.naturalWidth > 32) display('map');
+        else unavailable();
+      };
+      host.classList.add('flat');
+      link.append(image);
+      host.replaceChildren(link);
+      image.src = map.href;
+    }
+    globe.dataset.mapState = 'loading';
+    if (flatOnly) return flatMap();
+    script.onerror = flatMap;
+    host.addEventListener('load',ready,true);
+    watch.observe(host,{childList:true,subtree:true,attributes:true});
+    host.append(script);
+  }
+  // Only the published personal homepage loads the configured provider.
+  if (location.origin !== 'https://ezacngm.github.io' ||
+      !['/', '/index.html'].includes(location.pathname)) return;
   status.hidden = true;
+  if (globe.dataset.globeSrc) return installVisitorMap(globe.dataset.globeSrc);
+  const endpoint = one('meta[name="visitor-endpoint"]')?.content.trim();
   if (!endpoint || !endpoint.startsWith('https://')) return;
   async function visits() {
     const controller = new AbortController();

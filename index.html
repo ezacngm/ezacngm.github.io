@@ -55,8 +55,12 @@
       <a href="#research">Publications</a>
       <a href="#background">Background</a>
     </nav>
-    <aside class="visitors" aria-label="Visitor globe" hidden>
-      <canvas id="earth" width="296" height="296" tabindex="0" aria-label="Globe. Drag or use the arrow keys to rotate. Press Home to return to Hong Kong."></canvas>
+    <aside id="visitors" class="visitors" aria-label="Visitor map" hidden
+      data-globe-src="https://mapmyvisitors.com/globe.js?d=hMh_Pr531rZXmfUxSlAbZ5f61KHP25dBiB-fqW1RdpY">
+      <div class="visitor-surface">
+        <canvas id="earth" width="296" height="296" tabindex="0" aria-label="Globe. Drag or use the arrow keys to rotate. Press Home to return to Hong Kong."></canvas>
+        <a class="visitor-target" href="https://mapmyvisitors.com/web/1cabx" target="_blank" rel="noopener noreferrer" aria-label="Open visitor statistics in a new tab" title="View visitor statistics" hidden></a>
+      </div>
       <div class="globe-label">
         <button type="button" id="center" title="Center on Hong Kong">Hong Kong</button>
         <time id="hkt" aria-label="Hong Kong time"></time>
